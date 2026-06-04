@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-serif);
+  --font-sans: 'Lato', 'Lato Fallback', sans-serif;
+  --font-serif: 'Playfair Display', 'Playfair Display Fallback', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-navy: var(--navy);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --gold: #C8960C;
+  --gold-light: #F0C040;
+  --navy: #0D1B3E;
+  --background: #0A0E1A;
+  --foreground: #FAFAFA;
+  --card: rgba(255,255,255,0.04);
+  --card-foreground: #FAFAFA;
+  --popover: #0D1B3E;
+  --popover-foreground: #FAFAFA;
+  --primary: #C8960C;
+  --primary-foreground: #0A0E1A;
+  --secondary: rgba(255,255,255,0.04);
+  --secondary-foreground: #FAFAFA;
+  --muted: rgba(255,255,255,0.04);
+  --muted-foreground: rgba(255,255,255,0.55);
+  --accent: rgba(200,150,12,0.15);
+  --accent-foreground: #F0C040;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(200,150,12,0.18);
+  --input: rgba(200,150,12,0.25);
+  --ring: #C8960C;
+  --chart-1: #C8960C;
+  --chart-2: #F0C040;
+  --chart-3: #25D366;
+  --chart-4: #0D1B3E;
+  --chart-5: #080C18;
+  --radius: 0.625rem;
+  --sidebar: #080C18;
+  --sidebar-foreground: #FAFAFA;
+  --sidebar-primary: #C8960C;
+  --sidebar-primary-foreground: #0A0E1A;
+  --sidebar-accent: rgba(200,150,12,0.15);
+  --sidebar-accent-foreground: #F0C040;
+  --sidebar-border: rgba(200,150,12,0.15);
+  --sidebar-ring: #C8960C;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s ease both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.9s 0.1s ease both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 1s 0.2s ease both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeUp 1s 0.3s ease both;
+}
+
+.animate-fade-up-delay-4 {
+  animation: fadeUp 1s 0.4s ease both;
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Range slider styling */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(200,150,12,0.2);
+}
+
+input[type=range]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(200,150,12,0.2);
+  border: none;
+}
